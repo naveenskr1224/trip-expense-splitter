@@ -14,7 +14,7 @@ export default function App() {
   const tripId = 1
 
   const load = async () => {
-    const u = await axios.get(`${API}/api/users`)
+    const u = await axios.get(`${API}/api/trips/1/members`)
     setUsers(u.data)
     const e = await axios.get(`${API}/api/expenses?tripId=${tripId}`)
     setExpenses(e.data)

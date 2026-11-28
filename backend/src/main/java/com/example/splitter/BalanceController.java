@@ -20,7 +20,7 @@ public class BalanceController {
     @GetMapping
     public Map<String, Object> balances(@RequestParam Integer tripId) {
         List<Expense> expenses = expenseRepo.findByTripId(tripId);
-        List<User> users = userRepo.findAll();
+        List<User> users = userRepo.findByTrip(tripId);
 
         Map<Integer, BigDecimal> paid = new HashMap<>();
         BigDecimal total = BigDecimal.ZERO;
